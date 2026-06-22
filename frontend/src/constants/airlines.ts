@@ -1,0 +1,21 @@
+/** Real airline logo PNGs in /public/images/logos/ — one tile each in the header mosaic. */
+export const AIRLINE_LOGOS = [
+  { name: 'Delta', src: '/images/logos/delta.png' },
+  { name: 'United', src: '/images/logos/united.png' },
+  { name: 'British Airways', src: '/images/logos/british.png' },
+  { name: 'Qatar Airways', src: '/images/logos/qatar.png' },
+  { name: 'Emirates', src: '/images/logos/emirates.png' },
+  { name: 'EgyptAir', src: '/images/logos/egyptair.png' },
+  { name: 'American Airlines', src: '/images/logos/american.png' },
+  { name: 'Lufthansa', src: '/images/logos/lufthansa.png' },
+  { name: 'Air France', src: '/images/logos/airfrance.png' },
+  { name: 'Singapore Airlines', src: '/images/logos/singapore.png' },
+  { name: 'Turkish Airlines', src: '/images/logos/turkish.png' },
+  { name: 'Etihad', src: '/images/logos/etihad.png' },
+  { name: 'KLM', src: '/images/logos/klm.png' },
+  { name: 'Qantas', src: '/images/logos/qantas.png' },
+  { name: 'Southwest', src: '/images/logos/southwest.png' },
+  { name: 'JetBlue', src: '/images/logos/jetblue.png' },
+  { name: 'Air Canada', src: '/images/logos/aircanada.png' },
+  { name: 'Cathay Pacific', src: '/images/logos/cathay.png' },
+] as const;

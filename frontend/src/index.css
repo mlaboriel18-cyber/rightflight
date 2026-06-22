@@ -1,0 +1,325 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: #1e293b;
+  background: #f4f7fb;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(14, 165, 233, 0.2);
+  color: #0f172a;
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: scale(1.06) translate(0, 0);
+  }
+  50% {
+    transform: scale(1.1) translate(-1.5%, -1%);
+  }
+}
+
+@keyframes drift-reverse {
+  0%,
+  100% {
+    transform: scale(1.08) translate(0, 0);
+  }
+  50% {
+    transform: scale(1.05) translate(1.5%, 1%);
+  }
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(-18px) scale(1.08);
+    opacity: 0.7;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+
+@keyframes aurora {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(3%, -2%) scale(1.05);
+  }
+  66% {
+    transform: translate(-2%, 2%) scale(0.98);
+  }
+}
+
+.animate-drift {
+  animation: drift 26s ease-in-out infinite;
+}
+
+.animate-drift-reverse {
+  animation: drift-reverse 32s ease-in-out infinite;
+}
+
+.animate-float-soft {
+  animation: float-soft 9s ease-in-out infinite;
+}
+
+.animate-aurora {
+  animation: aurora 18s ease-in-out infinite;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 8px 32px rgba(15, 23, 42, 0.06),
+    0 1px 0 rgba(255, 255, 255, 0.9) inset;
+}
+
+.glow-btn {
+  position: relative;
+  isolation: isolate;
+  backdrop-filter: blur(14px);
+  transition:
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.4s ease,
+    background 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.glow-btn::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: -1;
+  filter: blur(18px);
+}
+
+.glow-btn:hover {
+  transform: translateY(-3px) scale(1.015);
+}
+
+.glow-btn:hover::before {
+  opacity: 1;
+}
+
+.glow-btn-sky {
+  background: rgba(56, 189, 248, 0.5);
+  border: 1px solid rgba(14, 165, 233, 0.45);
+  color: #0c4a6e;
+  box-shadow: 0 4px 20px rgba(14, 165, 233, 0.15);
+}
+
+.glow-btn-sky::before {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.8), rgba(125, 211, 252, 0.6));
+}
+
+.glow-btn-sky:hover {
+  background: rgba(56, 189, 248, 0.62);
+  border-color: rgba(14, 165, 233, 0.7);
+  box-shadow:
+    0 8px 32px rgba(56, 189, 248, 0.35),
+    0 0 40px rgba(56, 189, 248, 0.25);
+}
+
+.glow-btn-emerald {
+  background: rgba(52, 211, 153, 0.5);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  color: #064e3b;
+  box-shadow: 0 4px 20px rgba(16, 185, 129, 0.12);
+}
+
+.glow-btn-emerald::before {
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.75), rgba(110, 231, 183, 0.55));
+}
+
+.glow-btn-emerald:hover {
+  background: rgba(52, 211, 153, 0.62);
+  border-color: rgba(16, 185, 129, 0.65);
+  box-shadow:
+    0 8px 32px rgba(52, 211, 153, 0.32),
+    0 0 40px rgba(52, 211, 153, 0.22);
+}
+
+.glow-btn-amber {
+  background: rgba(251, 191, 36, 0.5);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #78350f;
+}
+
+.glow-btn-amber::before {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.75), rgba(253, 224, 71, 0.55));
+}
+
+.glow-btn-amber:hover {
+  background: rgba(251, 191, 36, 0.62);
+  box-shadow:
+    0 8px 32px rgba(251, 191, 36, 0.3),
+    0 0 36px rgba(251, 191, 36, 0.2);
+}
+
+.glow-btn-ghost {
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  color: #475569;
+}
+
+.glow-btn-ghost::before {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.35), rgba(167, 139, 250, 0.25));
+}
+
+.glow-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: 0 0 28px rgba(56, 189, 248, 0.18);
+}
+
+.score-bar {
+  background: linear-gradient(90deg, #0ea5e9, #34d399, #38bdf8);
+  background-size: 200% auto;
+  animation: shimmer 5s linear infinite;
+}
+
+.field-input {
+  width: 100%;
+  border-radius: 0.875rem;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(255, 255, 255, 0.85);
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  color: #0f172a;
+  outline: none;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.field-input:focus {
+  border-color: rgba(14, 165, 233, 0.55);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.12);
+}
+
+.field-input::placeholder {
+  color: #94a3b8;
+}
+
+input[type="date"] {
+  color-scheme: light;
+}
+
+.field-input-date {
+  min-width: 11rem;
+  width: 100%;
+}
+
+.header-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 0.9;
+  color: #0f172a;
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95),
+    0 0 10px rgba(255, 255, 255, 0.7),
+    0 2px 4px rgba(15, 23, 42, 0.15);
+}
+
+.header-tagline {
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9),
+    0 0 8px rgba(255, 255, 255, 0.55),
+    0 1px 2px rgba(15, 23, 42, 0.12);
+}
+
+.header-shell {
+  min-height: 240px;
+}
+
+.header-mosaic {
+  opacity: 1;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(72px, 1fr));
+}
+
+@media (min-width: 768px) {
+  .header-mosaic {
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(88px, 1fr));
+  }
+
+  .header-shell {
+    min-height: 200px;
+  }
+}
+
+.header-mosaic-cell {
+  border: 0.5px solid rgba(226, 232, 240, 0.9);
+}
+
+.header-mosaic-logo {
+  height: 88%;
+  width: 88%;
+  object-fit: contain;
+}
+
+.header-content {
+  min-height: 240px;
+}
+
+@media (min-width: 768px) {
+  .header-content {
+    min-height: 200px;
+  }
+}
+
+.header-title-wrap {
+  padding: 1.25rem 2rem 2.5rem;
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+}
+
+.place-suggestion-btn {
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.place-suggestion-btn:hover,
+.place-suggestion-btn:focus-visible {
+  background: rgba(224, 242, 254, 0.9);
+  box-shadow: inset 0 0 0 1px rgba(14, 165, 233, 0.15);
+  outline: none;
+}
