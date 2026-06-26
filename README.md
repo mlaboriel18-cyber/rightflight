@@ -3,6 +3,7 @@
 Flight convenience matcher — ranks itineraries by price, duration, friction, reliability, and alliance fit.
 
 **Stack:** React (Vite + TypeScript + Tailwind) frontend · FastAPI backend · Duffel live fares · Gemini schedule verification
+<img width="1465" height="770" alt="image" src="https://github.com/user-attachments/assets/cdc79319-5b04-43c5-bfe9-a9569f366229" />
 
 ## Features
 
